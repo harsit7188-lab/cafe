@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meraki Café - Delicious Flavors, Cozy Vibes</title>
+    <meta name="description" content="Experience cozy vibes and delicious flavors at Meraki Café. Perfect for friends, families, and coffee lovers. Reserve your table now!">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        :root{--primary-brown:#8B4513;--dark-brown:#5D4037;--cream:#F5F5DC;--deep-red:#8B0000;--light-cream:#FDF6E3;--accent-gold:#DAA520;}
+        body{font-family:'Poppins',sans-serif;line-height:1.6;color:#333;overflow-x:hidden;}
+
+        /* Hero */
+        .hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:white;position:relative;}
+        .hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,8vw,6rem);margin-bottom:1rem;opacity:0;transform:translateY(50px);}
+        .hero-content p{font-size:clamp(1.2rem,4vw,2rem);margin-bottom:2rem;opacity:0;transform:translateY(50px);}
+        .cta-button{display:inline-block;background:var(--accent-gold);color:var(--dark-brown);padding:1rem 2.5rem;text-decoration:none;border-radius:50px;font-weight:600;font-size:1.1rem;transition:all 0.3s ease;box-shadow:0 10px 30px rgba(218,165,32,0.4);opacity:0;transform:translateY(50px);}
+        .cta-button:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(218,165,32,0.6);background:var(--deep-red);color:white;}
+        .scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:white;font-size:1.2rem;animation:bounce 2s infinite;}
+        @keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0);}40%{transform:translateX(-50%) translateY(-10px);}60%{transform:translateX(-50%) translateY(-5px);}}
+
+        section{padding:5rem 2rem;max-width:1200px;margin:0 auto;}
+        .section-title{font-family:'Playfair Display',serif;font-size:3rem;text-align:center;margin-bottom:3rem;color:var(--dark-brown);position:relative;}
+        .section-title::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:var(--accent-gold);}
+
+        .about{background:var(--light-cream);}
+        .about-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+        .about-text h3{font-size:1.8rem;color:var(--dark-brown);margin-bottom:1rem;}
+        .review-snippet{background:white;padding:1.5rem;border-radius:15px;margin:1rem 0;box-shadow:0 10px 30px rgba(0,0,0,0.1);border-left:5px solid var(--accent-gold);}
+        .review-snippet p{font-style:italic;color:var(--dark-brown);}
+        .review-author{font-weight:600;color:var(--primary-brown);margin-top:0.5rem;}
+        .image-carousel{position:relative;height:400px;overflow:hidden;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,0.2);}
+        .carousel-image{width:100%;height:100%;object-fit:cover;opacity:0;position:absolute;transition:opacity 1s ease;}
+        .carousel-image.active{opacity:1;}
+
+        .menu{background:white;}
+        .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3rem;}
+        .menu-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,0.1);transition:all 0.4s ease;position:relative;transform:translateY(30px);opacity:0;}
+        .menu-card:hover{transform:translateY(-15px) scale(1.02);box-shadow:0 25px 50px rgba(0,0,0,0.2);}
+        .menu-card img{width:100%;height:250px;object-fit:cover;transition:transform 0.4s ease;}
+        .menu-card:hover img{transform:scale(1.1);}
+        .menu-content{padding:1.5rem;}
+        .menu-content h4{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dark-brown);margin-bottom:0.5rem;}
+        .price{font-size:1.5rem;font-weight:700;color:var(--deep-red);margin:0.5rem 0;}
+
+        .reviews{background:var(--cream);}
+        .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin-top:3rem;}
+        .review-card{background:white;padding:2rem;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.1);text-align:center;transform:translateY(30px);opacity:0;}
+        .stars{color:var(--accent-gold);font-size:1.5rem;margin-bottom:1rem;}
+        .review-text{font-style:italic;color:var(--dark-brown);margin-bottom:1rem;font-size:1.1rem;}
+
+        .contact{background:var(--light-cream);}
+        .contact-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+        .contact-info h3{font-size:1.8rem;color:var(--dark-brown);margin-bottom:2rem;}
+        .contact-item{display:flex;align-items:center;margin-bottom:1.5rem;}
+        .contact-item i{font-size:1.5rem;color:var(--accent-gold);margin-right:1rem;width:30px;}
+        .reservation-form{background:white;padding:2rem;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.1);}
+        .form-group{margin-bottom:1.5rem;}
+        .form-group label{display:block;margin-bottom:0.5rem;font-weight:600;color:var(--dark-brown);}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:1rem;border:2px solid #eee;border-radius:10px;font-family:inherit;transition:border-color 0.3s ease;}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent-gold);}
+        .submit-btn{background:var(--accent-gold);color:var(--dark-brown);border:none;padding:1rem 2rem;border-radius:50px;font-size:1.1rem;font-weight:600;cursor:pointer;width:100%;transition:all 0.3s ease;}
+        .submit-btn:hover{background:var(--deep-red);color:white;transform:translateY(-2px);}
+
+        footer{background:var(--dark-brown);color:white;text-align:center;padding:2rem;}
+
+        @media(max-width:768px){.about-content,.contact-content{grid-template-columns:1fr;gap:2rem;}section{padding:3rem 1rem;}.section-title{font-size:2rem;}}
+    </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Meraki Café</h1>
+        <p>Delicious Flavors, Cozy Vibes</p>
+        <a href="#menu" class="cta-button">View Our Menu</a>
+    </div>
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about">
+    <h2 class="section-title">About Meraki Café</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <h3>Welcome to Your Cozy Corner</h3>
+            <p>Meraki Café is more than just a café—it's a feeling. A place where delicious flavors meet warm conversations and cozy vibes. Our passion for quality ingredients and genuine hospitality creates unforgettable moments for everyone who walks through our doors.</p>
+            <div class="review-snippet">
+                <p>"A perfect spot for friends to chill together. The vibe feels homely and comforting."</p>
+                <div class="review-author">- Yogita Chouhan</div>
+            </div>
+            <div class="review-snippet">
+                <p>"The food was delicious, the ambiance was lovely, the service was impeccable, and the hygiene was spotless."</p>
+                <div class="review-author">- Manoj Vankar</div>
+            </div>
+        </div>
+        <div class="image-carousel">
+            <img src="https://images.unsplash.com/photo-1445116575065-8565f5f09884?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cozy café interior" class="carousel-image active">
+            <img src="https://images.unsplash.com/photo-1571896349840-0d6d684e8f93?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Warm café seating" class="carousel-image">
+            <img src="https://images.unsplash.com/photo-1515538613087-0b9f5f8b30e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Café ambiance" class="carousel-image">
+        </div>
+    </div>
+</section>
+
+<!-- Menu Section -->
+<section id="menu" class="menu">
+    <h2 class="section-title">Featured Menu</h2>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1574071318509-65f57d7a2e51?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Meraki House Special Pizza">
+            <div class="menu-content">
+                <h4>Meraki House Special Pizza</h4>
+                <div class="price">₹299</div>
+                <p>Our signature pizza loaded with fresh veggies, premium cheese, and secret spices that will make you come back for more!</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1577968897966-f27d5f3d8bea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cold Coffee">
+            <div class="menu-content">
+                <h4>Meraki Cold Coffee</h4>
+                <div class="price">₹179</div>
+                <p>Perfectly blended cold coffee with rich aroma and creamy texture. The perfect companion for your café moments!</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1542994983-9de75d7a2d43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Pasta">
+            <div class="menu-content">
+                <h4>Classic Alfredo Pasta</h4>
+                <div class="price">₹249</div>
+                <p>Creamy alfredo sauce with perfectly cooked pasta and fresh herbs. Comfort food at its finest!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews Section -->
+<section id="reviews" class="reviews">
+    <h2 class="section-title">Customer Reviews</h2>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="review-text">"Absolutely loved the café ambiance and the food was heavenly!"</p>
+            <div class="review-author">- Ananya Sharma</div>
+        </div>
+        <div class="review-card">
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="review-text">"Perfect place to relax with friends. Coffee is amazing!"</p>
+            <div class="review-author">- Rohan Mehta</div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-content">
+        <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i>123 Cozy Street, Your City</div>
+            <div class="contact-item"><i class="fas fa-phone"></i>+91 98765 43210</div>
+            <div class="contact-item"><i class="fas fa-envelope"></i>contact@merakicafe.com</div>
+        </div>
+        <form class="reservation-form">
+            <div class="form-group"><label for="name">Name</label><input type="text" id="name" placeholder="Your Name"></div>
+            <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="Your Email"></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" rows="4" placeholder="Your Message"></textarea></div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2026 Meraki Café. All Rights Reserved.
+</footer>
+
+<script>
+// Hero animation
+gsap.from(".hero-content h1", {y:50, opacity:0, duration:1, delay:0.5});
+gsap.from(".hero-content p", {y:50, opacity:0, duration:1, delay:1});
+gsap.from(".cta-button", {y:50, opacity:0, duration:1, delay:1.5});
+
+// Carousel
+let carouselImages = document.querySelectorAll(".carousel-image");
+let currentIndex = 0;
+setInterval(()=>{
+    carouselImages[currentIndex].classList.remove("active");
+    currentIndex = (currentIndex+1)%carouselImages.length;
+    carouselImages[currentIndex].classList.add("active");
+},3000);
+
+// Scroll trigger
+gsap.utils.toArray(".menu-card, .review-card").forEach(elem=>{
+    gsap.from(elem, {
+        scrollTrigger:{trigger:elem,start:"top 80%"},
+        y:30, opacity:0, duration:1, ease
